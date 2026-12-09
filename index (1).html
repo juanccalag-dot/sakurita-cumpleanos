@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz cumpleaños Sakurita</title>
+<style>
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  :root{--pink:#ff7eb6;--purple:#a78bfa;--yellow:#ffd166;--mint:#7ce0c3;--ink:#2d1b4e}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    min-height:100vh;display:flex;align-items:center;justify-content:center;
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+    background:linear-gradient(rgba(255,255,255,.25),rgba(255,255,255,.25)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Rockefeller_Center_Ice_Skating_Rink_(40429751375).jpg?width=1280") center/cover fixed,#c9ecfb;
+    overflow:hidden;color:var(--ink);
+  }
+  .layer{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+  .piece{position:absolute;top:-30px;font-size:26px;animation:fall linear infinite;opacity:.95}
+  @keyframes fall{0%{transform:translateY(-20px) rotate(0)}100%{transform:translateY(110vh) rotate(720deg)}}
+  .balloon{position:absolute;bottom:-140px;width:90px;height:90px;animation:rise linear infinite}
+  .balloon svg{width:100%;height:100%;display:block}
+  @keyframes rise{0%{transform:translateY(0) translateX(0)}50%{transform:translateY(-55vh) translateX(18px)}100%{transform:translateY(-115vh) translateX(-10px)}}
+  .card{position:relative;z-index:1;text-align:center;background:rgba(255,255,255,.78);backdrop-filter:blur(6px);border-radius:28px;padding:36px 28px;margin:20px;box-shadow:0 20px 50px rgba(120,60,160,.18);max-width:660px;width:100%}
+  .top-emoji{font-size:48px;letter-spacing:6px}
+  h1{font-size:clamp(30px,7vw,54px);line-height:1.15;margin:14px 0 6px;background:linear-gradient(90deg,var(--pink),var(--purple),#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900}
+  .name{display:inline-block;font-size:clamp(26px,6vw,44px);font-weight:800;color:var(--purple)}
+  p.sub{margin-top:14px;font-size:18px;color:#5b4a7a}
+  .cats{display:flex;justify-content:center;align-items:flex-end;gap:18px;margin-top:18px}
+  .cat{width:120px;height:120px;animation:bob 2.6s ease-in-out infinite}
+  .cat:nth-child(2){animation-delay:-1.3s}
+  .cat svg{width:100%;height:100%;display:block}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  button{margin-top:22px;border:0;cursor:pointer;padding:14px 28px;border-radius:999px;font-size:17px;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--pink),var(--purple));box-shadow:0 10px 24px rgba(167,139,250,.45);transition:transform .15s ease}
+  button:hover{transform:scale(1.05)}
+  button:active{transform:scale(.97)}
+  .credit{position:fixed;bottom:6px;left:0;right:0;text-align:center;font-size:12px;color:#2d1b4e;z-index:2}
+  .credit a{color:#2d1b4e}
+</style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="gato" viewBox="0 0 120 120">
+      <polygon points="22,50 28,8 54,32" fill="#9b9b9b"/>
+      <polygon points="98,50 92,8 66,32" fill="#9b9b9b"/>
+      <polygon points="29,42 32,20 46,32" fill="#f2b8c6"/>
+      <polygon points="91,42 88,20 74,32" fill="#f2b8c6"/>
+      <ellipse cx="60" cy="68" rx="46" ry="40" fill="#9b9b9b"/>
+      <path d="M60 30 L60 46 M48 32 L50 46 M72 32 L70 46" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round"/>
+      <path d="M14 60 L28 63 M14 72 L28 70 M106 60 L92 63 M106 72 L92 70" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="44" cy="66" rx="8" ry="9" fill="#f4c542"/>
+      <ellipse cx="76" cy="66" rx="8" ry="9" fill="#f4c542"/>
+      <ellipse cx="44" cy="66" rx="2.5" ry="7" fill="#1a1a1a"/>
+      <ellipse cx="76" cy="66" rx="2.5" ry="7" fill="#1a1a1a"/>
+      <path d="M55 80 Q60 86 65 80 Z" fill="#e07a8f"/>
+      <path d="M60 86 Q56 94 50 92 M60 86 Q64 94 70 92" stroke="#1a1a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M36 84 L14 80 M36 88 L14 92 M84 84 L106 80 M84 88 L106 92" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity=".8"/>
+    </symbol>
+  </svg>
+
+  <div class="layer" id="balloons" aria-hidden="true"></div>
+  <div class="layer" id="confetti" aria-hidden="true"></div>
+
+  <main class="card">
+    <div class="top-emoji" aria-hidden="true">🐱⛸️🐱</div>
+    <h1>FELIZ CUMPLEAÑOS</h1>
+    <span class="name">SAKURITA</span>
+    <p class="sub">Que tengas un hermoso día, de parte de la araña.</p>
+    <div class="cats" aria-hidden="true">
+      <div class="cat"><svg><use href="#gato"/></svg></div>
+      <div class="cat"><svg><use href="#gato"/></svg></div>
+    </div>
+    <button id="party">¡Celebrar! 🎊</button>
+  </main>
+
+  <p class="credit">Fondo: foto de Nan Palmero, <a href="https://commons.wikimedia.org/wiki/File:Rockefeller_Center_Ice_Skating_Rink_(40429751375).jpg">Wikimedia Commons</a>, licencia CC BY 2.0</p>
+
+  <script>
+    const confetti = document.getElementById("confetti");
+    const balloonLayer = document.getElementById("balloons");
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    const items = ["❤️", "💖", "💗"];
+
+    function makeConfetti(){
+      const p = document.createElement("div");
+      p.className = "piece";
+      p.style.left = rnd(0, 100) + "vw";
+      p.textContent = items[Math.floor(Math.random() * items.length)];
+      p.style.animationDuration = rnd(4, 9) + "s";
+      p.style.animationDelay = rnd(0, 5) + "s";
+      confetti.appendChild(p);
+      return p;
+    }
+
+    function makeBalloon(){
+      const b = document.createElement("div");
+      b.className = "balloon";
+      b.style.left = rnd(0, 96) + "vw";
+      b.innerHTML = '<svg><use href="#gato"/></svg>';
+      b.style.animationDuration = rnd(9, 16) + "s";
+      b.style.animationDelay = rnd(-16, 0) + "s";
+      b.style.transform = `scale(${rnd(0.7, 1.3)})`;
+      balloonLayer.appendChild(b);
+      return b;
+    }
+
+    for (let i = 0; i < 60; i++) makeConfetti();
+    for (let i = 0; i < 14; i++) makeBalloon();
+
+    document.getElementById("party").addEventListener("click", () => {
+      for (let i = 0; i < 80; i++) {
+        const p = makeConfetti();
+        p.style.animationDuration = rnd(2, 4) + "s";
+        p.style.animationDelay = "0s";
+        setTimeout(() => p.remove(), 5000);
+      }
+      for (let i = 0; i < 6; i++) {
+        const b = makeBalloon();
+        b.style.animationDelay = "0s";
+        b.style.animationDuration = rnd(7, 10) + "s";
+        setTimeout(() => b.remove(), 10000);
+      }
+    });
+  </script>
+</body>
+</html>
